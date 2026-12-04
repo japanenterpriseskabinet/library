@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library</title>
+<link rel="icon" href="logo.png">
 <style>
 :root{--bg:#1b2838;--bg2:#171d25;--top:#171a21;--tx:#c6d4df;--ac:#66c0f4}
 [hidden]{display:none!important}
@@ -74,12 +75,14 @@ table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1
 .mb h3{margin:0 0 10px;color:#fff}.mb .in{width:100%;margin:4px 0 10px}
 .pick{font-size:26px;cursor:pointer;margin:2px}
 @media(max-width:700px){.side{display:none}.nav .ni{padding:12px 6px;font-size:12px}}
+.lg{width:30px;height:30px;margin-right:4px}
+#am{min-height:18px;font-size:12px}
 </style>
 </head>
 <body>
-<div id="splash"><h1>LIBRARY</h1><p>this was made by criza</p><div class="spin"></div></div>
+<div id="splash"><img src="logo.png" width="110" height="110" alt=""><h1>LIBRARY</h1><p>this was made by criza</p><div class="spin"></div></div>
 <div class="top">
- <button class="nb" onclick="back()">&lsaquo;</button><button class="nb" style="opacity:.3">&rsaquo;</button>
+ <img class="lg" src="logo.png" alt=""><button class="nb" onclick="back()">&lsaquo;</button><button class="nb" style="opacity:.3">&rsaquo;</button>
  <div class="nav">
   <div class="ni" data-v="store">STORE<div class="dd"><a data-v="store">Featured</a><a data-v="lead">Charts</a><a onclick="rnd1()">Surprise Me</a></div></div>
   <div class="ni on" data-v="lib">LIBRARY<div class="dd"><a data-v="lib">Home</a><a onclick="coll('Favorites')">Favorites</a><a onclick="coll('All')">All Games</a></div></div>
@@ -109,7 +112,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1
    <div id="pre">
     <div class="hero" id="hero"><h1 id="gt"></h1></div>
     <div class="act"><button class="play" onclick="run()">&#9654; PLAY</button><button class="bt" id="favbtn" onclick="fav(cur)"></button><button class="bt" onclick="go('lib')">&larr; Library</button>
-     <div class="st">LAST PLAYED<b id="s1"></b></div><div class="st">PLAY TIME<b id="s2"></b></div><div class="st">CATEGORY<b id="s3"></b></div></div>
+     <div class="st">LAST PLAYED<b id="s1"></b></div><div class="st">PLAY TIME<b id="s2"></b></div><div class="st">CATEGORY<b id="s3"></b></div><div class="st">CREDIT<b id="s4"></b></div></div>
     <div class="panel" id="gl" hidden></div>
    </div>
    <div id="run" hidden>
@@ -160,8 +163,43 @@ function badges(u){var t=tot(u),g=Object.keys(u.last).length;return [['\uD83D\uD
 
 // optional online mode (Supabase). Fill in config.js to turn it on.
 var ON=!!(window.SB_URL&&window.SB_KEY);
-function rq(m,p,b,up){var h={apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'+(up?',resolution=merge-duplicates':'')};if(SB_KEY.indexOf('eyJ')==0)h.Authorization='Bearer '+SB_KEY;return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/'+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){if(m=='GET')return r.json().then(function(j){if(!r.ok||!Array.isArray(j))throw new Error((j&&(j.message||j.hint))||('HTTP '+r.status));return j});if(!r.ok)return r.text().then(function(x){throw new Error(x)});return r})}
-function syncProf(){if(ON)rq('POST','profiles?on_conflict=name',{name:U.name,avatar:U.av,bio:U.bio,hours:+(tot(U)/3600).toFixed(2)},1).catch(function(){})}
+// ----- real accounts (Supabase Auth) -----
+var AM=window.AUTH_MODE||'username',FAKE='users.criza-library.com',AUTH=null,CAP='';
+try{AUTH=JSON.parse(localStorage.getItem('lib_auth'))}catch(e){}
+function saveAuth(){try{if(AUTH)localStorage.setItem('lib_auth',JSON.stringify(AUTH));else localStorage.removeItem('lib_auth')}catch(e){}}
+function base(){return SB_URL.replace(/\/$/,'')}
+function ah(tok){var h={apikey:SB_KEY,'Content-Type':'application/json'};if(tok||SB_KEY.indexOf('eyJ')==0)h.Authorization='Bearer '+(tok||SB_KEY);return h}
+function sess(j){AUTH={at:j.access_token,rt:j.refresh_token,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:j.user.id,name:(j.user.user_metadata||{}).username||''};saveAuth()}
+function ensure(){if(!AUTH||AUTH.exp-Date.now()/1000>60)return Promise.resolve();
+  return fetch(base()+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:ah(),body:JSON.stringify({refresh_token:AUTH.rt})}).then(function(r){return r.json()}).then(function(j){if(j.access_token&&j.user)sess(j);else{AUTH=null;saveAuth()}}).catch(function(){})}
+function rq(m,p,b){return ensure().then(function(){var h=ah(AUTH&&AUTH.at);h.Prefer='return=minimal';return fetch(base()+'/rest/v1/'+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined})}).then(function(r){
+  if(m=='GET')return r.json().then(function(j){if(!r.ok||!Array.isArray(j))throw new Error((j&&(j.message||j.hint))||('HTTP '+r.status));return j});
+  if(!r.ok)return r.text().then(function(x){throw new Error(x)});return r})}
+function syncProf(){if(ON&&AUTH)rq('PATCH','profiles?id=eq.'+AUTH.uid,{avatar:U.av,bio:U.bio,hours:+(tot(U)/3600).toFixed(2)}).catch(function(){})}
+function authReq(path,body){if(CAP)body.gotrue_meta_security={captcha_token:CAP};return fetch(base()+'/auth/v1/'+path,{method:'POST',headers:ah(),body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('Error '+r.status));return j})})}
+function emailFor(u,e){return AM=='email'?e:u.toLowerCase()+'@'+FAKE}
+function aerr(t){$('am').textContent=t;if(window.turnstile){try{turnstile.reset();CAP=''}catch(e){}}}
+function cap(){CAP='';if(!window.TS_KEY||!$('cf'))return;function r(){turnstile.render('#cf',{sitekey:TS_KEY,callback:function(t){CAP=t}})}
+  if(window.turnstile)r();else{var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=r;document.head.appendChild(s)}}
+function authModal(t){t=t||'in';
+  modal('<h3>'+(t=='in'?'Log in':'Create account')+'</h3><p id="am" style="color:#f88"></p>'+(t=='in'
+   ?'<input class="in" id="lu" placeholder="'+(AM=='email'?'Email':'Username')+'"><input class="in" id="lp" type="password" placeholder="Password"><div id="cf"></div><button class="bt" onclick="doLogin()">Log in</button> <button class="bt" onclick="authModal(\'up\')">Create account</button>'
+   :'<input class="in" id="su" maxlength="16" placeholder="Username (3-16 letters, numbers, _)">'+(AM=='email'?'<input class="in" id="se" placeholder="Email">':'')+'<input class="in" id="sp" type="password" placeholder="Password (8+ characters)"><input class="in" id="sp2" type="password" placeholder="Retype password"><div id="cf"></div><button class="bt" onclick="doSignup()">Sign up</button> <button class="bt" onclick="authModal()">Back to log in</button>')+
+   '<p><button class="bt" onclick="$(\'md\').hidden=true">Continue as guest (scores stay on this device)</button></p>'+(AM=='username'?'<p style="color:#8ba0b3;font-size:11px">No email needed. There is no password reset, so remember your password.</p>':''));cap()}
+function doSignup(){var u=cn($('su').value),p=$('sp').value,p2=$('sp2').value,e=AM=='email'?$('se').value.trim():'';
+  if(!/^\w{3,16}$/.test(u))return aerr('Username: 3-16 letters, numbers or _');
+  if(p.length<8)return aerr('Password must be at least 8 characters');
+  if(p!==p2)return aerr('The two passwords do not match');
+  if(AM=='email'&&!/^\S+@\S+\.\S+$/.test(e))return aerr('Enter a valid email');
+  rq('GET','profiles?select=name&name=eq.'+encodeURIComponent(u)).then(function(r){if(r.length)throw new Error('That username is taken');
+    return authReq('signup',{email:emailFor(u,e),password:p,data:{username:u}})}).then(function(j){
+    if(!j.access_token){$('am').style.color='#8f8';$('am').textContent='Check your email to confirm, then log in.';return}sess(j);afterLogin(u)}).catch(function(x){aerr(x.message)})}
+function doLogin(){var u=$('lu').value.trim(),p=$('lp').value;
+  authReq('token?grant_type=password',{email:AM=='email'?u:cn(u).toLowerCase()+'@'+FAKE,password:p}).then(function(j){sess(j);afterLogin(AUTH.name||cn(u))}).catch(function(x){aerr(x.message)})}
+function afterLogin(n,stay){if(!DB.users[n])mkUser(n);else login(n);
+  rq('GET','profiles?select=name,avatar,bio&id=eq.'+AUTH.uid).then(function(r){if(r[0]){if(okAv(r[0].avatar))U.av=r[0].avatar;U.bio=r[0].bio||''}sv();syncProf();build();$('md').hidden=true;if(!stay)go('prof')}).catch(function(){build();$('md').hidden=true})}
+function logout(){var t=AUTH&&AUTH.at;AUTH=null;saveAuth();if(t)fetch(base()+'/auth/v1/logout',{method:'POST',headers:ah(t)}).catch(function(){});authModal()}
+function okName(x){return/^\w{3,16}$/.test(x.name)}
 
 // ----- games list -----
 function build(){
@@ -200,15 +238,13 @@ $('q').oninput=function(){go('lib')};$('sort').onchange=renderLib;
 // ----- scores -----
 var lastSc=0;
 function info(t){$('info').textContent=t;var m=/Score: (\d+)/.exec(t);if(m){var n=+m[1];if(n<lastSc)submit(lastSc);lastSc=n}}
-function submit(n){if(!cur||!cur.built||!n)return;if(n>(S.scores[cur.built]||0)){S.scores[cur.built]=n;sv()}
-  if(ON)rq('POST','scores',{game:cur.built,name:U.name,score:n}).catch(function(){})}
+function submit(n){if(!cur||!cur.built||!n)return;if(n>(S.scores[cur.built]||0)){S.scores[cur.built]=n;sv();if(ON&&AUTH)rq('POST','scores',{game:cur.built,score:n}).catch(function(){})}}
 function localBoard(g){return Object.keys(DB.users).map(function(n){var u=DB.users[n];return{name:n,av:u.av,v:g=='hours'?tot(u)/3600:(u.scores[g]||0)}}).filter(function(r){return r.v>0})}
 function board(g){
   if(!ON)return Promise.resolve(localBoard(g));
-  if(g=='hours')return rq('GET','profiles?select=name,avatar,hours&order=hours.desc&limit=25').then(function(r){return r.map(function(x){return{name:x.name,av:x.avatar,v:x.hours}})});
-  return rq('GET','scores?select=name,score&game=eq.'+g+'&order=score.desc&limit=200').then(function(rows){
-    var seen={},R=[];rows.forEach(function(r){if(/^[\w ]{1,16}$/.test(r.name)&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,v:r.score})}});R=R.slice(0,25);
-    return rq('GET','profiles?select=name,avatar&name=in.('+R.map(function(r){return'"'+r.name+'"'}).join(',')+')').then(function(ps){R.forEach(function(r){ps.forEach(function(p){if(p.name==r.name)r.av=p.avatar})});return R})})}
+  if(g=='hours')return rq('GET','profiles?select=name,avatar,hours&order=hours.desc&limit=25').then(function(r){return r.filter(okName).map(function(x){return{name:x.name,av:x.avatar,v:x.hours}})});
+  return rq('GET','scores?select=score,profiles(name,avatar)&game=eq.'+g+'&order=score.desc&limit=200').then(function(rows){var seen={},R=[];
+    rows.forEach(function(r){var p=r.profiles;if(p&&okName(p)&&!seen[p.name]){seen[p.name]=1;R.push({name:p.name,av:p.avatar,v:r.score})}});return R.slice(0,25)})}
 function rowsHTML(R,g){R.sort(function(a,b){return b.v-a.v});return R.slice(0,25).map(function(r,i){return'<tr'+(r.name==U.name?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+av(r.av,26)+' '+esc(r.name)+'</td><td>'+(g=='hours'?(+r.v).toFixed(1)+' hrs':r.v)+'</td></tr>'}).join('')||'<tr><td>No scores yet - be the first!</td></tr>'}
 var LG='snake';
 function lead(g){LG=g||LG;$('lmode').textContent=ON?'(online - shared)':'(this device only)';
@@ -230,7 +266,7 @@ document.querySelector('.nav').addEventListener('click',function(e){var d=e.targ
 function openGame(g){
   go('game');cur=g;$('pre').hidden=false;$('run').hidden=true;
   $('gt').textContent=g.t;$('hero').style.background=g.i?'#0a0f16 url("'+g.i.replace(/"/g,'%22')+'") center/cover':'linear-gradient(160deg,'+g.c+',#0a0f16)';
-  $('s1').textContent=ago(S.last[g.k]);$('s2').textContent=fmt(S.time[g.k]);$('s3').textContent=g.cat;favLabel();
+  $('s1').textContent=ago(S.last[g.k]);$('s2').textContent=fmt(S.time[g.k]);$('s3').textContent=g.cat;$('s4').textContent=g.by||'-';favLabel();
   var sb=g.built=='snake'||g.built=='breakout';$('gl').hidden=!sb;
   if(sb)board(g.built).then(function(R){$('gl').innerHTML='<b>\uD83C\uDFC6 TOP SCORES</b><table>'+rowsHTML(R,g.built)+'</table>'}).catch(function(){})}
 function favLabel(){$('favbtn').textContent=S.fav.indexOf(cur.k)>-1?'\u2605 Favorited':'\u2606 Add to favorites'}
@@ -259,7 +295,8 @@ function prof(){
 
 // ----- modals: accounts, profile, add game -----
 function modal(h){$('mb').innerHTML=h;$('md').hidden=false}
-function acct(){modal('<h3>Switch account</h3><p style="color:#8ba0b3">Accounts are saved in this browser.'+(ON?' Scores and avatars are shared online.':'')+' Do not use your real name.</p>'+
+function acct(){if(ON){if(AUTH)modal('<h3>Account</h3><p>Signed in as <b>'+esc(U.name)+'</b></p><button class="bt" onclick="logout()">Log out</button>');else authModal();return}acctLocal()}
+function acctLocal(){modal('<h3>Switch account</h3><p style="color:#8ba0b3">Accounts are saved in this browser.'+(ON?' Scores and avatars are shared online.':'')+' Do not use your real name.</p>'+
   Object.keys(DB.users).map(function(n){return'<div class="ra" style="cursor:pointer" onclick="sw(\''+n+'\')">'+av(DB.users[n].av,36)+'<b>'+esc(n)+'</b>'+(n==DB.cur?' (current)':'')+'</div>'}).join('')+
   '<p>New account</p><input class="in" id="na" maxlength="16" placeholder="Username (letters, numbers, spaces)"><button class="bt" onclick="newAcct()">Create account</button>')}
 function sw(n){login(n);build();go('lib')}
@@ -279,10 +316,10 @@ function run(plain){
   $('stage').innerHTML='';if(g.built){BUILT[g.built]();return}
   var f=document.createElement('iframe');f.allowFullscreen=true;f.allow='autoplay; fullscreen; gamepad; accelerometer; gyroscope';$('stage').appendChild(f);frame=f;
   if(plain||/^https?:/.test(g.url)){f.src=g.url}
-  else fetch(g.url).then(function(r){return r.text()}).then(function(h){
+  else fetch(g.url).then(function(r){if(!r.ok){var e=new Error('HTTP '+r.status);e.http=1;throw e}return r.text()}).then(function(h){
     var X=(/<base\s/i.test(h)?'':'<base href="'+new URL(g.url,location.href).href.replace(/[^\/]*$/,'')+'">')+PATCH;
     h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+X}):X+h;
-    var d=f.contentDocument;d.open();d.write(h);d.close()}).catch(function(){f.src=g.url});
+    var d=f.contentDocument;d.open();d.write(h);d.close()}).catch(function(e){if(e&&e.http){$('stage').innerHTML='<p style="padding:40px;color:#fff">Could not find this game file ('+esc(g.url)+'). Check that the url in games.js matches a real file in your repo.</p>';return}f.src=g.url});
   clearInterval(volT);volT=setInterval(applyVol,1500);
 }
 function reload(p){if(cur.built){stop();run();return}run(p)}
@@ -295,7 +332,7 @@ function stopGame(quiet){
   $('stage').innerHTML='';frame=null;$('run').hidden=true;$('pre').hidden=false;if(!quiet&&cur)openGame(cur)}
 
 
-var _stop=stopGame;stopGame=function(q){submit(lastSc);lastSc=0;_stop(q);syncProf()};
+var _run=run;run=function(p){if(cur&&cur.ext){window.open(cur.url,'_blank','noopener');S.last[cur.k]=Date.now();sv();return}_run(p)};var _stop=stopGame;stopGame=function(q){submit(lastSc);lastSc=0;_stop(q);syncProf()};
 function snake(){
   var c=mk(300,300),x=c.getContext('2d'),s=[[10,10]],d=[1,0],nd=d,f=[5,5],sc=0;
   info('Arrow keys or WASD');
@@ -357,6 +394,7 @@ function memory(){
 
 var BUILT={snake:snake,breakout:breakout,memory:memory};
 build();syncProf();go('lib',1);
+if(ON)setTimeout(function(){if(AUTH&&AUTH.name)ensure().then(function(){if(AUTH)afterLogin(AUTH.name,1);else authModal()});else authModal()},2300);
 </script>
 </body>
 </html>
