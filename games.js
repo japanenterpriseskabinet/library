@@ -9,7 +9,7 @@ var GAMES = [
   {t:'Memory Match', c:'#8e44ad', built:'memory'},
 
   // ---- Ports you have permission for. Credit shows on each game page. ----
-  {t:'REPO', c:'#7a3b3b', url:'games/reo.html', by:'Vanta-git'}
+  {t:'REPO', c:'#7a3b3b', url:'games/index.html', by:'Vanta-git'}
 
   // To add the next one: copy its index.html to games/NAME.html in your repo, then copy a line like this,
   // delete the // at the start, and fix the title and file name. (Put a comma after the line above it.)
