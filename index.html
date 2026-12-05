@@ -77,6 +77,15 @@ table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1
 @media(max-width:700px){.side{display:none}.nav .ni{padding:12px 6px;font-size:12px}}
 .lg{width:30px;height:30px;margin-right:4px}
 #am{min-height:18px;font-size:12px}
+body.nolib .side{display:none}
+.view.page{max-width:1100px;margin:0 auto}
+h1{font:300 30px Arial;color:#fff;margin:6px 0 14px}h1 small{font-size:13px;color:#6d8296}
+.sub,.sbar{display:flex;align-items:center;gap:2px;margin-bottom:14px}.sub{border-bottom:1px solid #2a3a4d}
+.sbar{background:linear-gradient(#26405a,#16202d);padding:0 8px}
+.sub a,.sbar a{padding:11px 14px;color:#b8b6b4;cursor:pointer;font-size:14px}.sub a:hover,.sbar a:hover,.sbar a.on{color:#fff}.sub a.on{color:#fff;box-shadow:inset 0 -3px var(--ac)}
+.sbar input{margin-left:auto;background:#0f1822;border:1px solid #2f4254;color:var(--tx);padding:7px 10px;width:260px}.sbar span{color:#c6d4df;cursor:pointer;margin-left:14px}
+.hm{position:relative}.hm:hover .dd{display:block}
+.nw{width:290px;height:136px;background:linear-gradient(160deg,#2a475e,#0f1822);padding:14px}.nw small{color:var(--ac)}.nw div{font-size:17px;color:#fff;margin:6px 0}.nw p{margin:0;color:#8ba0b3}
 </style>
 </head>
 <body>
@@ -85,23 +94,24 @@ table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1
  <img class="lg" src="logo.png" alt=""><button class="nb" onclick="back()">&lsaquo;</button><button class="nb" style="opacity:.3">&rsaquo;</button>
  <div class="nav">
   <div class="ni" data-v="store">STORE<div class="dd"><a data-v="store">Featured</a><a data-v="lead">Charts</a><a onclick="rnd1()">Surprise Me</a></div></div>
-  <div class="ni on" data-v="lib">LIBRARY<div class="dd"><a data-v="lib">Home</a><a onclick="coll('Favorites')">Favorites</a><a onclick="coll('All')">All Games</a></div></div>
+  <div class="ni on" data-v="lib">LIBRARY<div class="dd"><a data-v="lib">Home</a><a data-v="colls">Collections</a><a data-v="dl">Downloads</a><a onclick="coll('Favorites')">Favorites</a></div></div>
   <div class="ni" data-v="comm">COMMUNITY<div class="dd"><a data-v="comm">Home</a><a data-v="lead">Leaderboards</a><a data-v="friends">Members</a></div></div>
   <div class="ni" data-v="prof"><span id="pnm"></span><div class="dd"><a data-v="prof">Profile</a><a onclick="editProf()">Edit Profile</a><a data-v="friends">Friends</a><a onclick="acct()">Switch Account</a></div></div>
  </div>
  <div class="me"><button class="ib blue" onclick="modal('<h3>Announcements</h3><p>New: accounts, avatars and leaderboards.</p>')">&#128226;</button><button class="ib green" onclick="modal('<h3>Notifications</h3><p>No new notifications.</p>')">&#128276;</button>
   <div class="chipu" onclick="acct()"><span id="uav"></span><span id="un"></span></div><a onclick="panic()" style="cursor:pointer;color:#b8b6b4" title="Exit">&#10005;</a></div>
 </div>
-<div class="ub">&#128274; <span id="url"></span></div>
+<div class="ub" id="ub">&#128274; <span id="url"></span></div>
 <div class="body">
  <div class="side">
-  <div class="hm" onclick="go('lib')">Home &#9662;</div>
+  <div class="hm"><span onclick="go('lib')" style="cursor:pointer;display:block">Home &#9662;</span><div class="dd"><a onclick="go('lib')">Home</a><a onclick="go('colls')">Collections</a><a onclick="go('dl')">Downloads</a></div></div>
   <input id="q" placeholder="Search" autocomplete="off">
   <h4>FAVORITES</h4><ul class="sl" id="fl"></ul>
   <h4>ALL <span id="count"></span></h4><ul class="sl" id="list"></ul>
  </div>
- <div class="main">
+ <div class="main" id="main">
   <div class="view" id="v-lib">
+   <h2>WHAT'S NEW</h2><div class="row" id="news"></div>
    <h2>PLAY NEXT</h2><div class="row" id="next"></div>
    <h2>COLLECTIONS</h2><div class="row" id="colls"></div>
    <h2>ALL GAMES <small id="cnt"></small></h2>
@@ -122,12 +132,16 @@ table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1
     <div id="stage"></div>
    </div>
   </div>
-  <div class="view" id="v-store" hidden><div class="feat" id="feat"><div style="padding:70px 30px 0"><b id="ft" style="font:bold 32px Georgia,serif;color:#fff;display:block;margin-bottom:14px"></b><button class="play">&#9654; PLAY NOW</button></div></div>
-   <h2>FEATURED &amp; RECOMMENDED</h2><div class="row" id="picks"></div><h2>BROWSE BY CATEGORY</h2><div id="cats"></div></div>
-  <div class="view" id="v-lead" hidden><h2>LEADERBOARDS <small id="lmode"></small></h2><div id="lt"></div><table id="lb"></table></div>
-  <div class="view" id="v-comm" hidden><h2>ACTIVITY</h2><div id="feed"></div></div>
-  <div class="view" id="v-friends" hidden><h2>MEMBERS <small id="fm"></small></h2><div class="row" id="mem"></div></div>
-  <div class="view" id="v-prof" hidden></div>
+  <div class="view" id="v-colls" hidden><h2>YOUR COLLECTIONS</h2><div class="row" id="colls2"></div></div>
+  <div class="view" id="v-dl" hidden><h2>DOWNLOADS</h2><div class="panel"><b>Up Next (0)</b><p style="color:#8ba0b3">There are no downloads in the queue. Games load straight from wherever they are hosted when you press Play.</p></div><div class="panel"><b>Play time</b><table id="dlt"></table></div></div>
+  <div class="view page" id="v-store" hidden>
+   <div class="sbar"><a class="on" onclick="go('store')">Featured</a><a onclick="$('cats').scrollIntoView()">Categories</a><a onclick="go('lead')">Charts</a><a onclick="rnd1()">Surprise me</a><input id="sq" placeholder="Search the store" autocomplete="off"><span onclick="coll('Favorites')">&#9733; Wishlist <b id="wl"></b></span></div>
+   <div class="feat" id="feat"><div style="padding:70px 30px 0"><b id="ft" style="font:bold 32px Georgia,serif;color:#fff;display:block;margin-bottom:14px"></b><button class="play">&#9654; PLAY NOW</button></div></div>
+   <h2 id="ph">FEATURED &amp; RECOMMENDED</h2><div class="row" id="picks"></div><h2>BROWSE BY CATEGORY</h2><div id="cats"></div></div>
+  <div class="view page" id="v-comm" hidden><div class="sub" id="cs1"></div><h1>Community Activity</h1><div id="feed"></div></div>
+  <div class="view page" id="v-lead" hidden><div class="sub" id="cs2"></div><h1>Leaderboards <small id="lmode"></small></h1><div id="lt"></div><table id="lb"></table></div>
+  <div class="view page" id="v-friends" hidden><div class="sub" id="cs3"></div><h1>Members <small id="fm"></small></h1><div class="row" id="mem"></div></div>
+  <div class="view page" id="v-prof" hidden></div>
  </div>
 </div>
 <div class="bottom"><span onclick="addGame()">+ ADD A GAME</span><em>this was made by criza</em><span onclick="go('friends')">FRIENDS &amp; CHAT</span></div>
@@ -222,6 +236,7 @@ function li(g){var l=document.createElement('li'),i=document.createElement('i');
 function cats(){var c=[];ALL.forEach(function(g){if(c.indexOf(g.cat)<0)c.push(g.cat)});return c}
 function coll(c){catSel=c;go('lib')}
 function renderLib(){
+  $('news').innerHTML=NEWS.map(function(n){return'<div class="nw"><small>NEWS</small><div>'+esc(n[0])+'</div><p>'+esc(n[1])+'</p></div>'}).join('');
   var q=$('q').value.toLowerCase(),so=$('sort').value;
   var L=ALL.filter(function(g){return(!q||g.t.toLowerCase().indexOf(q)>-1)&&(catSel=='All'||(catSel=='Favorites'?S.fav.indexOf(g.k)>-1:g.cat==catSel))});
   L.sort(function(a,b){return so=='za'?b.t.localeCompare(a.t):so=='rec'?(S.last[b.k]||0)-(S.last[a.k]||0):so=='time'?(S.time[b.k]||0)-(S.time[a.k]||0):a.t.localeCompare(b.t)});
@@ -233,7 +248,8 @@ function renderLib(){
   $('chips').innerHTML='';['All','Favorites'].concat(cats()).forEach(function(c){var e=document.createElement('span');e.className='chip'+(c==catSel?' on':'');e.textContent=c;e.onclick=function(){catSel=c;renderLib()};$('chips').appendChild(e)});
   $('list').innerHTML='';L.forEach(function(g){$('list').appendChild(li(g))});$('fl').innerHTML='';S.fav.map(byKey).filter(Boolean).forEach(function(g){$('fl').appendChild(li(g))});
 }
-$('q').oninput=function(){go('lib')};$('sort').onchange=renderLib;
+$('q').oninput=function(){go('lib')};
+$('sq').onkeydown=function(e){if(e.key=='Enter'){var q=this.value.toLowerCase();fill($('picks'),ALL.filter(function(g){return g.t.toLowerCase().indexOf(q)>-1}).slice(0,40));$('ph').textContent='SEARCH RESULTS FOR "'+this.value+'"'}};$('sort').onchange=renderLib;
 
 // ----- scores -----
 var lastSc=0;
@@ -247,7 +263,7 @@ function board(g){
     rows.forEach(function(r){var p=r.profiles;if(p&&okName(p)&&!seen[p.name]){seen[p.name]=1;R.push({name:p.name,av:p.avatar,v:r.score})}});return R.slice(0,25)})}
 function rowsHTML(R,g){R.sort(function(a,b){return b.v-a.v});return R.slice(0,25).map(function(r,i){return'<tr'+(r.name==U.name?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+av(r.av,26)+' '+esc(r.name)+'</td><td>'+(g=='hours'?(+r.v).toFixed(1)+' hrs':r.v)+'</td></tr>'}).join('')||'<tr><td>No scores yet - be the first!</td></tr>'}
 var LG='snake';
-function lead(g){LG=g||LG;$('lmode').textContent=ON?'(online - shared)':'(this device only)';
+function lead(g){tabs('cs2',CT,'lead');LG=g||LG;$('lmode').textContent=ON?'(online - shared)':'(this device only)';
   $('lt').innerHTML=[['snake','Snake'],['breakout','Breakout'],['hours','Most hours']].map(function(t){return'<span class="chip'+(t[0]==LG?' on':'')+'" onclick="lead(\''+t[0]+'\')">'+t[1]+'</span>'}).join('');
   $('lb').innerHTML='<tr><td>Loading...</td></tr>';
   board(LG).then(function(R){$('lb').innerHTML='<tr><th>#</th><th>PLAYER</th><th>'+(LG=='hours'?'TIME':'BEST SCORE')+'</th></tr>'+rowsHTML(R,LG)}).catch(function(e){$('lb').innerHTML='<tr><td>Could not load the online leaderboard: '+esc(e&&e.message||e)+'</td></tr>'})}
@@ -257,10 +273,19 @@ function go(v,noh){
   if(!$('run').hidden)stopGame(1);
   if(!noh&&view!=v)H.push(view);view=v;
   document.querySelectorAll('.view').forEach(function(e){e.hidden=e.id!='v-'+v});
-  var nv={game:'lib',lead:'comm',friends:'prof'}[v]||v;document.querySelectorAll('.ni').forEach(function(a){a.classList.toggle('on',a.dataset.v==nv)});
+  var inLib=!!{lib:1,game:1,colls:1,dl:1}[v];document.body.classList.toggle('nolib',!inLib);$('ub').hidden=inLib;
+  var nv={game:'lib',colls:'lib',dl:'lib',lead:'comm',friends:'prof'}[v]||v;document.querySelectorAll('.ni').forEach(function(a){a.classList.toggle('on',a.dataset.v==nv)});
   $('url').textContent='library.criza/'+v;
-  if(v=='lib')renderLib();if(v=='store')store();if(v=='lead')lead();if(v=='comm')comm();if(v=='friends')members();if(v=='prof')prof();
-  $('md').hidden=true}
+  var R={lib:renderLib,store:store,lead:lead,comm:comm,friends:members,prof:prof,colls:colls,dl:dl};if(R[v])R[v]();
+  $('md').hidden=true;$('main').scrollTop=0}
+var CT=[['comm','Activity'],['lead','Leaderboards'],['friends','Members']];
+function tabs(el,list,act){$(el).innerHTML=list.map(function(x){return'<a class="'+(x[0]==act?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</a>'}).join('')}
+var NEWS=[['Accounts and leaderboards are live','Sign up to keep your avatar and scores.'],['Collections and Downloads pages added','Find them in the Home menu.'],['Pick a game to see its page','Favorite it and it shows up under Play Next.']];
+function collTiles(el){el.innerHTML='';[['\u2605 Favorites',S.fav.length,'Favorites']].concat(cats().map(function(c){return[c,ALL.filter(function(g){return g.cat==c}).length,c]})).forEach(function(c){var d=document.createElement('div');d.className='coll';d.innerHTML=esc(c[0])+'<small>'+c[1]+' games</small>';d.onclick=function(){catSel=c[2];go('lib')};el.appendChild(d)})}
+function colls(){collTiles($('colls2'))}
+function dl(){var R=Object.keys(S.time).sort(function(a,b){return S.time[b]-S.time[a]}).slice(0,15).map(function(k){var g=byKey(k);return g?'<tr><td>'+esc(g.t)+'</td><td>'+fmt(S.time[k])+'</td><td>'+ago(S.last[k])+'</td></tr>':''}).join('');
+  $('dlt').innerHTML='<tr><th>GAME</th><th>PLAY TIME</th><th>LAST PLAYED</th></tr>'+(R||'<tr><td>Nothing played yet.</td></tr>')}
+
 function back(){var v=H.pop();if(v)go(v,1)}
 document.querySelector('.nav').addEventListener('click',function(e){var d=e.target.closest('.dd a');if(d&&!d.dataset.v)return;var a=e.target.closest('[data-v]');if(a){e.stopPropagation();go(a.dataset.v)}});
 function openGame(g){
@@ -272,22 +297,22 @@ function openGame(g){
 function favLabel(){$('favbtn').textContent=S.fav.indexOf(cur.k)>-1?'\u2605 Favorited':'\u2606 Add to favorites'}
 function fav(g){var i=S.fav.indexOf(g.k);if(i>-1)S.fav.splice(i,1);else S.fav.push(g.k);sv();favLabel();renderLib()}
 function rnd1(){openGame(ALL[rnd(ALL.length)])}
-function store(){
+function store(){$('wl').textContent=S.fav.length;$('ph').textContent='FEATURED & RECOMMENDED';
   var p=ALL.slice().sort(function(){return Math.random()-.5}).slice(0,9),f=p.shift();
   $('feat').style.background=f.i?'#0a0f16 url("'+f.i.replace(/"/g,'%22')+'") center/cover':'linear-gradient(160deg,'+f.c+',#0a0f16)';
   $('ft').textContent=f.t;$('feat').onclick=function(){openGame(f)};fill($('picks'),p);
   $('cats').innerHTML=cats().map(function(c){return'<span class="chip" onclick="coll(\''+c+'\')">'+esc(c)+'</span>'}).join('')}
-function comm(){
+function comm(){tabs('cs1',CT,'comm');
   var f=Object.keys(S.last).sort(function(a,b){return S.last[b]-S.last[a]}).slice(0,8).map(function(k){var g=byKey(k);return g?'<div class="ra">'+av(U.av,36)+'<div><b>'+esc(U.name)+'</b> played <b>'+esc(g.t)+'</b><br><small style="color:#8ba0b3">'+ago(S.last[k])+' - '+fmt(S.time[k])+' total</small></div></div>':''}).join('');
   for(var k in S.scores)f+='<div class="ra">'+av(U.av,36)+'<div><b>'+esc(U.name)+'</b> set a best score of <b>'+S.scores[k]+'</b> in '+esc(k)+'</div></div>';
   $('feed').innerHTML=f||'<p style="color:#6d8296">No activity yet. Go play something!</p>'}
-function members(){
+function members(){tabs('cs3',CT,'friends');
   var h=function(R){$('mem').innerHTML=R.map(function(r){return'<div class="coll" style="width:170px;height:auto">'+av(r.av,56)+'<br>'+esc(r.name)+'<small>'+(r.lv?'Level '+r.lv:'')+'</small></div>'}).join('')};
   var L=Object.keys(DB.users).map(function(n){var u=DB.users[n];return{name:n,av:u.av,lv:1+Math.floor(xp(u)/100)}});h(L);$('fm').textContent=ON?'(online)':'(on this device)';
   if(ON)rq('GET','profiles?select=name,avatar&order=hours.desc&limit=40').then(function(r){h(r.filter(function(x){return/^[\w ]{1,16}$/.test(x.name)}).map(function(x){return{name:x.name,av:x.avatar}}))}).catch(function(){})}
 function prof(){
   var x=xp(U),lv=1+Math.floor(x/100),ra=Object.keys(S.last).sort(function(a,b){return S.last[b]-S.last[a]}).slice(0,5).map(byKey).filter(Boolean);
-  $('v-prof').innerHTML='<div class="pf"><div style="flex:2">'+av(U.av,96)+' <span style="font-size:26px;color:#fff;vertical-align:middle;margin-left:10px">'+esc(U.name)+'</span><p style="color:#8ba0b3">'+(esc(U.bio)||'No bio yet.')+'</p><button class="bt" onclick="editProf()">Edit Profile</button><button class="bt" onclick="acct()">Switch Account</button>'+
+  $('v-prof').innerHTML='<div class="sub"><a class="on" onclick="go(\'prof\')">Profile</a><a onclick="go(\'friends\')">Friends</a><a onclick="editProf()">Edit Profile</a></div><div class="pf"><div style="flex:2">'+av(U.av,96)+' <span style="font-size:26px;color:#fff;vertical-align:middle;margin-left:10px">'+esc(U.name)+'</span><p style="color:#8ba0b3">'+(esc(U.bio)||'No bio yet.')+'</p><button class="bt" onclick="editProf()">Edit Profile</button><button class="bt" onclick="acct()">Switch Account</button>'+
    '<h2>RECENT ACTIVITY <small>'+fmt(tot(U))+' total</small></h2>'+(ra.map(function(g){return'<div class="ra"><div style="width:110px;height:52px;background:'+g.c+' '+(g.i?'url(\''+esc(g.i)+'\')':'')+' center/cover"></div><div><b>'+esc(g.t)+'</b><br><small style="color:#8ba0b3">'+fmt(S.time[g.k])+' on record - last played '+ago(S.last[g.k])+'</small></div></div>'}).join('')||'<p style="color:#6d8296">Nothing played yet.</p>')+'</div>'+
    '<div><span class="lvl">'+lv+'</span> <b style="font-size:20px;color:#fff">&nbsp;Level '+lv+'</b><div class="xpb"><i style="width:'+(x%100)+'%"></i></div><small>'+(100-x%100)+' XP to level '+(lv+1)+'</small>'+
    '<h2>BADGES</h2>'+badges(U).map(function(b){return'<span class="bd'+(b[2]?'':' off')+'" title="'+b[1]+'">'+b[0]+'</span>'}).join('')+
