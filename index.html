@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library</title>
 <link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#1b2838;--bg2:#171d25;--top:#171a21;--tx:#c6d4df;--ac:#66c0f4}
 [hidden]{display:none!important}
@@ -89,10 +90,57 @@ h1{font:300 30px Arial;color:#fff;margin:6px 0 14px}h1 small{font-size:13px;colo
 .ic{width:18px;height:18px;vertical-align:middle;margin-right:6px}
 .ib{display:flex;align-items:center;justify-content:center}
 .bottom{position:relative}.bottom span{flex:0 0 auto;margin-right:18px}.bottom em{position:absolute;left:50%;transform:translateX(-50%);flex:none}
+
+/* ===== v2: Steam-style layout ===== */
+body{font-family:"Motiva Sans","Mulish","Segoe UI",system-ui,Arial,sans-serif;background:#171d25}
+.top{background:#171a21}.ni{color:#dcdedf}.ni:hover{color:#fff}
+.ib{background:#2a3340;color:#8f98a0}.ib.blue{background:#1a9fff;color:#fff}
+.ub{display:flex;align-items:center;gap:10px;background:#171a21;border-bottom:1px solid #000;padding:5px 16px;color:#8f98a0;font-size:13px}
+.ub .ic{margin:0;width:16px;height:16px}.rf{background:none;border:0;color:#8f98a0;cursor:pointer;padding:2px;display:flex}.rf:hover{color:#fff}.rf.sp svg{animation:s .6s linear}
+.side{background:#171d25;border-right:1px solid #0008}
+.hm{margin:8px;padding:10px 12px;background:#2a3340;cursor:pointer;font-weight:600}
+.fl2{margin:0 8px 6px;padding:9px 12px;background:#242b36;color:#c6d4df;display:flex;justify-content:space-between}
+.sl li.sel{background:#3d4450;color:#66c0f4}
+.main{background:linear-gradient(#2a475e88,#1b2838 340px)}
+body.nolib .main{background:radial-gradient(ellipse 80% 340px at 50% 0,#33597f77,transparent),linear-gradient(#1b2838,#171d25 600px)}
+#sbar{display:flex;align-items:center;gap:2px;max-width:1100px;margin:0 auto 14px;background:linear-gradient(90deg,#171d25,#1d3248 60%,#171d25);padding:0 10px;border-bottom:1px solid #000}
+#sbar>a{padding:13px 14px;color:#dcdedf;cursor:pointer;font-size:14px}#sbar>a:hover{color:#fff;background:#ffffff10}
+.ssearch{margin-left:auto;display:flex}.ssearch input{background:#316282;border:0;color:#fff;padding:8px 12px;width:260px}.ssearch input::placeholder{color:#a3b8c6}
+.ssearch button{background:linear-gradient(#67c1f5,#1a9fff);border:0;color:#fff;width:40px;cursor:pointer}.ssearch .ic{margin:0;width:18px;height:18px}
+.wlk{color:#dcdedf;cursor:pointer;margin-left:16px}.wlk:hover{color:#fff}
+.feat{height:300px;position:relative;cursor:pointer;margin-bottom:14px;background:#0a0f16 center/cover}.feat:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0000 70%)}
+.fi{position:absolute;left:30px;bottom:24px;z-index:2;max-width:420px}.fi b{font:700 34px "Motiva Sans","Mulish",sans-serif;color:#fff;display:block}.fi p{color:#c6d4df;margin:6px 0 10px}
+.fa{position:absolute;top:50%;z-index:3;transform:translateY(-50%);background:#0007;border:0;color:#fff;font-size:30px;width:40px;height:70px;cursor:pointer}.fa.l{left:0}.fa.r{right:0}
+.free{color:#fff;font-weight:700;background:#000a;padding:6px 10px}
+.card{width:140px;height:196px}.card.dim{opacity:.55}.card.dim:hover{opacity:1}
+.card u.tag,.wc u.tag{left:0;right:0;top:0;background:#1a9fff;color:#fff;padding:3px;text-align:center;font:700 10px Arial;letter-spacing:.5px}
+.hero{height:300px}
+.gbar{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:-90px;position:relative;z-index:2;padding:34px 18px 14px;background:linear-gradient(#0000,#101822f0 45%)}
+.gbar .play{padding:14px 44px}.bt.blue{background:#1a9fff;color:#fff;padding:14px 30px}
+.dls{min-width:210px;border-bottom:3px solid #0006;padding-bottom:4px}.dls b{display:block;font-size:12px;color:#fff;letter-spacing:.6px}.dls small{color:#8f98a0}.dls i{display:block;height:3px;background:#1a9fff;margin-top:4px;position:relative;top:7px}
+.gi{margin-left:auto;display:flex;gap:6px}.ib2{background:#ffffff1a;border:0;color:#fff;width:38px;height:38px;cursor:pointer;font-size:18px}.ib2:hover{background:#ffffff33}
+.glinks{display:flex;gap:6px;margin:10px 0 18px}.glinks a{padding:11px 20px;background:#ffffff0f;color:#c6d4df;cursor:pointer}.glinks a:hover{background:#ffffff22;color:#fff}
+.gcols{display:flex;gap:22px;flex-wrap:wrap}.gc1{flex:2;min-width:300px}.gc2{flex:1;min-width:260px}
+.act1{background:#ffffff0d;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:center}.act1 small,.mut{color:#6d8296}
+.crumb{color:#8f98a0;margin:2px 0}
+.sgrid{display:flex;gap:18px;flex-wrap:wrap}.smedia{flex:2;min-width:300px;height:380px;background:#0a0f16 center/cover}.sinfo{flex:1;min-width:280px}
+.scap{height:150px;background:#0a0f16 center/cover;margin-bottom:12px}.sinfo p{color:#c6d4df}.meta div{margin:6px 0;color:#dcdedf}.meta span{color:#556772}
+.tg{display:inline-block;background:#67c1f533;color:#67c1f5;padding:2px 8px;margin:2px;border-radius:2px;font-size:12px}
+.sact{margin:14px 0}.buy{background:linear-gradient(90deg,#254a6b,#1b2e45);padding:16px 20px;margin-top:6px}.buy h3{margin:0 0 12px;color:#fff;font-size:20px}
+.price{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.dlhead{position:relative;height:150px;background:linear-gradient(90deg,#0d1620,#17304a);margin:-14px -22px 18px;padding:18px 22px;display:flex;gap:34px;overflow:hidden}
+.dlhead canvas{position:absolute;right:0;bottom:0;width:65%;height:100%;opacity:.9}.dst{position:relative;z-index:1}.dst small{display:block;color:#8f98a0;font-size:10px;letter-spacing:.6px}.dst b{color:#fff}
+.dc{display:flex;gap:14px;align-items:center;background:#ffffff0d;padding:10px;margin-bottom:8px}.dc .th{width:120px;height:56px;flex:none;background-size:cover!important;background-position:center!important}.dc .nfo{flex:1}.dc small{color:#8f98a0}
+.pb{height:6px;background:#0007;margin-top:6px}.pb i{display:block;height:100%;background:#1a9fff}
+.bottom{position:relative;background:#171a21;border-top:1px solid #000}.bottom span{cursor:pointer;color:#8f98a0;display:flex;align-items:center}
+#dlc{position:absolute;left:50%;transform:translateX(-50%);cursor:pointer;color:#8f98a0;display:flex;align-items:center;gap:8px}#dlc:hover{color:#fff}
+.dlb{display:flex;align-items:center;gap:10px;color:#dcdedf}.dlb .pb{width:260px;margin:0}.dlb b{color:#fff}
+#toast{position:fixed;top:56px;right:14px;z-index:40;background:#2a3a4d;border:1px solid #3d6a8a;border-left:4px solid #1a9fff;padding:12px 16px;box-shadow:0 4px 14px #000a;max-width:320px}
 </style>
 </head>
-<body><svg width="0" height="0" style="position:absolute"><symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-fr" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="17" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.6 5.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4zM17 9c1.5 1 1.5 5 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2v-4a4.5 4.5 0 0 0-9 0v4L6 17zM10 20h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol></svg>
+<body><svg width="0" height="0" style="position:absolute"><symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-fr" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="17" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.6 5.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4zM17 9c1.5 1 1.5 5 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2v-4a4.5 4.5 0 0 0-9 0v4L6 17zM10 20h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol></svg>
 <div id="splash"><img src="logo.png" width="110" height="110" alt=""><h1>LIBRARY</h1><p>this was made by criza</p><div class="spin"></div></div>
+<div id="toast" hidden></div>
 <div class="top">
  <img class="lg" src="logo.png" alt=""><button class="nb" onclick="back()">&lsaquo;</button><button class="nb" style="opacity:.3">&rsaquo;</button>
  <div class="nav">
@@ -101,18 +149,21 @@ h1{font:300 30px Arial;color:#fff;margin:6px 0 14px}h1 small{font-size:13px;colo
   <div class="ni" data-v="comm">COMMUNITY<div class="dd"><a data-v="comm">Home</a><a data-v="lead">Leaderboards</a><a data-v="friends">Members</a></div></div>
   <div class="ni" data-v="prof"><span id="pnm"></span><div class="dd"><a data-v="prof">Profile</a><a onclick="editProf()">Edit Profile</a><a data-v="friends">Friends</a><a onclick="acct()">Switch Account</a></div></div>
  </div>
- <div class="me"><button class="ib blue" onclick="modal('<h3>Announcements</h3><p>New: accounts, avatars and leaderboards.</p>')"><svg class="ic" style="margin:0"><use href="#i-mega"/></svg></button><button class="ib green" onclick="modal('<h3>Notifications</h3><p>No new notifications.</p>')"><svg class="ic" style="margin:0"><use href="#i-bell"/></svg></button>
+ <div class="me"><button class="ib blue" onclick="modal('<h3>Announcements</h3><p>New: Store, Add to Library and Install.</p>')"><svg class="ic" style="margin:0"><use href="#i-mega"/></svg></button><button class="ib" onclick="modal('<h3>Notifications</h3><p>No new notifications.</p>')"><svg class="ic" style="margin:0"><use href="#i-bell"/></svg></button>
   <div class="chipu" onclick="acct()"><span id="uav"></span><span id="un"></span></div><a onclick="panic()" style="cursor:pointer;color:#b8b6b4" title="Exit">&#10005;</a></div>
 </div>
-<div class="ub" id="ub">&#128274; <span id="url"></span></div>
+<div class="ub" id="ub" hidden><button class="rf" id="rf" onclick="refresh()" title="Reload page"><svg class="ic" style="margin:0"><use href="#i-ref"/></svg></button><svg class="ic" style="margin:0"><use href="#i-lock"/></svg><span id="url"></span></div>
 <div class="body">
  <div class="side">
-  <div class="hm"><span onclick="go('lib')" style="cursor:pointer;display:block">Home &#9662;</span><div class="dd"><a onclick="go('lib')">Home</a><a onclick="go('colls')">Collections</a><a onclick="go('dl')">Downloads</a></div></div>
+  <div class="hm" onclick="go('lib')">Home &#9662;<div class="dd"><a onclick="event.stopPropagation();go('lib')">Home</a><a onclick="event.stopPropagation();go('colls')">Collections</a><a onclick="event.stopPropagation();go('dl')">Downloads</a></div></div>
+  <div class="fl2">Games and Software <span>&#9662;</span></div>
   <input id="q" placeholder="Search" autocomplete="off">
   <h4>FAVORITES</h4><ul class="sl" id="fl"></ul>
-  <h4>ALL <span id="count"></span></h4><ul class="sl" id="list"></ul>
+  <h4>&mdash; ALL <span id="count"></span></h4><ul class="sl" id="list"></ul>
  </div>
  <div class="main" id="main">
+  <div id="sbar" hidden><a onclick="go('store')">Featured</a><a onclick="go('store');$('cats').scrollIntoView()">Categories</a><a onclick="go('lead')">Charts</a><a onclick="rnd1()">Surprise me</a>
+   <span class="ssearch"><input id="sq" placeholder="Search the store" autocomplete="off"><button onclick="storeSearch()"><svg class="ic"><use href="#i-search"/></svg></button></span><span class="wlk" onclick="showWish()">&#9733; Wishlist <b id="wl">0</b></span></div>
   <div class="view" id="v-lib">
    <h2>WHAT'S NEW</h2><div class="row" id="news"></div>
    <h2>PLAY NEXT</h2><div class="row" id="next"></div>
@@ -124,9 +175,9 @@ h1{font:300 30px Arial;color:#fff;margin:6px 0 14px}h1 small{font-size:13px;colo
   <div class="view" id="v-game" hidden>
    <div id="pre">
     <div class="hero" id="hero"><h1 id="gt"></h1></div>
-    <div class="act"><button class="play" onclick="run()">&#9654; PLAY</button><button class="bt" id="favbtn" onclick="fav(cur)"></button><button class="bt" onclick="go('lib')">&larr; Library</button>
-     <div class="st">LAST PLAYED<b id="s1"></b></div><div class="st">PLAY TIME<b id="s2"></b></div><div class="st">CATEGORY<b id="s3"></b></div><div class="st">CREDIT<b id="s4"></b></div></div>
-    <div class="panel" id="gl" hidden></div>
+    <div class="gbar" id="gbar"></div>
+    <div class="glinks"><a onclick="openStore(cur)">Store Page</a><a onclick="go('comm')">Community Hub</a><a onclick="go('lead')">Leaderboards</a></div>
+    <div class="gcols"><div class="gc1"><h2>ACTIVITY</h2><div id="gact"></div></div><div class="gc2"><h2 id="gh2">DETAILS</h2><div id="gl"></div></div></div>
    </div>
    <div id="run" hidden>
     <div class="bar"><button class="bt" onclick="stopGame()">&larr; Game page</button><button class="bt" onclick="full()">&#9974; Fullscreen</button><button class="bt" onclick="reload()">&#8635; Reload</button>
@@ -136,18 +187,30 @@ h1{font:300 30px Arial;color:#fff;margin:6px 0 14px}h1 small{font-size:13px;colo
    </div>
   </div>
   <div class="view" id="v-colls" hidden><h2>YOUR COLLECTIONS</h2><div class="row" id="colls2"></div></div>
-  <div class="view" id="v-dl" hidden><h2>DOWNLOADS</h2><div class="panel"><b>Up Next (0)</b><p style="color:#8ba0b3">There are no downloads in the queue. Games load straight from wherever they are hosted when you press Play.</p></div><div class="panel"><b>Play time</b><table id="dlt"></table></div></div>
+  <div class="view" id="v-dl" hidden>
+   <div class="dlhead"><div class="dst"><small>NETWORK</small><b id="d-net">0 Mbps</b></div><div class="dst"><small>PEAK</small><b id="d-pk">0 Mbps</b></div><div class="dst"><small>DISK USAGE</small><b id="d-dk">0 Mbps</b></div><canvas id="dlg" width="900" height="150"></canvas></div>
+   <h2>NOW DOWNLOADING</h2><div id="d-now"></div>
+   <h2>UP NEXT <span id="d-un"></span></h2><div id="d-up"></div>
+   <h2>COMPLETED <button class="bt" onclick="S.done=[];sv();renderDlPage()">Clear All</button></h2><div id="d-done"></div>
+  </div>
   <div class="view page" id="v-store" hidden>
-   <div class="sbar"><a class="on" onclick="go('store')">Featured</a><a onclick="$('cats').scrollIntoView()">Categories</a><a onclick="go('lead')">Charts</a><a onclick="rnd1()">Surprise me</a><input id="sq" placeholder="Search the store" autocomplete="off"><span onclick="coll('Favorites')">&#9733; Wishlist <b id="wl"></b></span></div>
-   <div class="feat" id="feat"><div style="padding:70px 30px 0"><b id="ft" style="font:bold 32px Georgia,serif;color:#fff;display:block;margin-bottom:14px"></b><button class="play">&#9654; PLAY NOW</button></div></div>
-   <h2 id="ph">FEATURED &amp; RECOMMENDED</h2><div class="row" id="picks"></div><h2>BROWSE BY CATEGORY</h2><div id="cats"></div></div>
+   <h2>FEATURED &amp; RECOMMENDED</h2>
+   <div class="feat" id="feat" onclick="openStore(FT[fi])"><button class="fa l" onclick="event.stopPropagation();feat(fi-1)">&lsaquo;</button><button class="fa r" onclick="event.stopPropagation();feat(fi+1)">&rsaquo;</button><div class="fi"><b id="ft"></b><p id="fd"></p><span class="free">Free</span></div></div>
+   <h2 id="ph">RECOMMENDED</h2><div class="row" id="picks"></div><h2>BROWSE BY CATEGORY</h2><div id="cats"></div>
+  </div>
+  <div class="view page" id="v-sgame" hidden>
+   <div class="crumb" id="sg-cr"></div><h1 id="sg-t"></h1>
+   <div class="sgrid"><div class="smedia" id="sg-m"></div><div class="sinfo"><div class="scap" id="sg-cap"></div><p id="sg-d"></p><div class="meta" id="sg-meta"></div><div id="sg-tags"></div></div></div>
+   <div class="sact"><button class="bt" id="sg-w" onclick="wish(sg)">Add to your wishlist</button></div>
+   <div class="buy" id="sg-buy"></div>
+  </div>
   <div class="view page" id="v-comm" hidden><div class="sub" id="cs1"></div><h1>Community Activity</h1><div id="feed"></div></div>
   <div class="view page" id="v-lead" hidden><div class="sub" id="cs2"></div><h1>Leaderboards <small id="lmode"></small></h1><div id="lt"></div><table id="lb"></table></div>
   <div class="view page" id="v-friends" hidden><div class="sub" id="cs3"></div><h1>Members <small id="fm"></small></h1><div class="row" id="mem"></div></div>
   <div class="view page" id="v-prof" hidden></div>
  </div>
 </div>
-<div class="bottom"><span onclick="addGame()"><svg class="ic"><use href="#i-plus"/></svg>ADD A GAME</span><span onclick="go('dl')"><svg class="ic"><use href="#i-dl"/></svg>DOWNLOADS</span><em>this was made by criza</em><span onclick="go('friends')" style="margin-left:auto">FRIENDS &amp; CHAT<svg class="ic" style="margin:0 0 0 6px"><use href="#i-fr"/></svg></span></div>
+<div class="bottom"><span onclick="addGame()"><svg class="ic"><use href="#i-plus"/></svg>ADD A GAME</span><div id="dlc" onclick="go('dl')"></div><span onclick="go('friends')" style="margin-left:auto">FRIENDS &amp; CHAT<svg class="ic" style="margin:0 0 0 6px"><use href="#i-fr"/></svg></span></div>
 <div id="md" hidden onclick="if(event.target==this)this.hidden=true"><div class="mb" id="mb"></div></div>
 <script src="games.js"></script>
 <script src="config.js"></script>
@@ -343,7 +406,7 @@ function run(plain){
   var g=cur;$('pre').hidden=true;$('run').hidden=false;t0=Date.now();S.last[g.k]=t0;sv();info('');
   $('stage').innerHTML='';if(g.built){BUILT[g.built]();return}
   var f=document.createElement('iframe');f.allowFullscreen=true;f.allow='autoplay; fullscreen; gamepad; accelerometer; gyroscope';$('stage').appendChild(f);frame=f;
-  if(plain||/^https?:/.test(g.url)){f.src=g.url}
+  if(plain){f.src=g.url}
   else fetch(g.url).then(function(r){if(!r.ok){var e=new Error('HTTP '+r.status);e.http=1;throw e}return r.text()}).then(function(h){
     var X=(/<base\s/i.test(h)?'':'<base href="'+new URL(g.url,location.href).href.replace(/[^\/]*$/,'')+'">')+PATCH;
     h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+X}):X+h;
@@ -421,6 +484,157 @@ function memory(){
 }
 
 var BUILT={snake:snake,breakout:breakout,memory:memory};
+// ===== v2: Store, Add to Library, installs, Steam-style pages =====
+NEWS=[['Add games from the Store','Open a game in the Store, press Add to Library, then Install.'],['Downloads page','Watch installs and speeds on the Downloads page.'],['Accounts and leaderboards','Sign in to keep your avatar and scores.']];
+var DL={cur:null,q:[],prog:0,paused:false,hist:[],peak:0,spd:0,phase:'',t:null,fin:0,sessTotal:0,sessDone:0},sg=null,FT=[],fi=0;
+function owned(g){return !!g.built||S.owned.indexOf(g.k)>-1}
+function installed(g){return !!g.built||!!S.inst[g.k]}
+function OWN(){return ALL.filter(owned)}
+function az(a,b){return a.t.localeCompare(b.t)}
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function thumb(g){return g.i?"#0a0f16 url('"+g.i.replace(/'/g,'%27')+"') center/cover":'linear-gradient(160deg,'+g.c+',#0a0f16)'}
+function cats(all){var c=[];(all?ALL:OWN()).forEach(function(g){if(c.indexOf(g.cat)<0)c.push(g.cat)});return c.sort()}
+function toast(t,x){var e=$('toast');e.innerHTML='<b>'+esc(t)+'</b><br>'+esc(x);e.hidden=false;clearTimeout(e._t);e._t=setTimeout(function(){e.hidden=true},4000)}
+
+function build(){
+  S.inst=S.inst||{};S.wish=S.wish||[];S.done=S.done||[];
+  if(!S.owned){S.owned=Object.keys(S.last).concat(S.fav);S.owned.forEach(function(k){S.inst[k]=1})}
+  ALL=GAMES.concat(S.custom);
+  ALL.forEach(function(g){g.k=g.built||g.url;var s=(g.t+' '+(g.url||'')).toLowerCase();
+    g.cat=g.built?'Arcade':/fnf|funkin|vs\./.test(s)?'Rhythm':/\.io|survev|territorial/.test(s)?'.io':/race|racing|drift|moto|kart|car |bike|truck|speed/.test(s)?'Racing':/click|idle|tycoon|cookie/.test(s)?'Idle':/2048|puzzle|block|merge|word|maze|chess|solitaire|sudoku/.test(s)?'Puzzle':/shoot|gun|war|strike|sniper|zombie|battle|survival|repo/.test(s)?'Action':/fight|box|wrestl|brawl/.test(s)?'Fighting':'Other';
+    g.d=g.d||(g.built?'A quick arcade game built into the library.':'Shared by '+(g.by||'a friend')+'.')});
+  $('un').textContent=U.name;$('pnm').textContent=U.name;$('uav').innerHTML=av(U.av,28);
+}
+function card(g,w,st){
+  var d=document.createElement('div');d.className=(w?'wc':'card')+(!st&&!installed(g)?' dim':'');d.style.background='linear-gradient(160deg,'+g.c+',#0a0f16)';
+  if(g.i){var m=new Image();m.onerror=function(){m.remove()};m.src=g.i;d.appendChild(m)}
+  var b=document.createElement('b');b.textContent=g.t;d.appendChild(b);
+  if(st&&owned(g)){var u=document.createElement('u');u.className='tag';u.textContent='IN LIBRARY';d.appendChild(u)}
+  else if(!st&&S.fav.indexOf(g.k)>-1){var f=document.createElement('u');f.textContent='\u2605';d.appendChild(f)}
+  d.onclick=function(){if(st)openStore(g);else openGame(g)};return d}
+function fill(el,list,w,st){el.innerHTML='';list.forEach(function(g){el.appendChild(card(g,w,st))})}
+function sideLists(){
+  var q=$('q').value.toLowerCase(),O=OWN().filter(function(g){return!q||g.t.toLowerCase().indexOf(q)>-1}).sort(az);
+  $('list').innerHTML='';O.forEach(function(g){var l=li(g);if(view=='game'&&cur===g)l.className='sel';$('list').appendChild(l)});$('count').textContent='('+O.length+')';
+  $('fl').innerHTML='';S.fav.map(byKey).filter(function(g){return g&&owned(g)}).forEach(function(g){$('fl').appendChild(li(g))})}
+function collTiles(el){el.innerHTML='';var O=OWN();
+  [['\u2605 Favorites',O.filter(function(g){return S.fav.indexOf(g.k)>-1}).length,'Favorites']].concat(cats().map(function(c){return[c,O.filter(function(g){return g.cat==c}).length,c]})).forEach(function(c){
+    var d=document.createElement('div');d.className='coll';d.innerHTML=esc(c[0])+'<small>'+c[1]+' games</small>';d.onclick=function(){catSel=c[2];go('lib')};el.appendChild(d)})}
+function colls(){collTiles($('colls2'))}
+function renderLib(){
+  $('news').innerHTML=NEWS.map(function(n){return'<div class="nw"><small>NEWS</small><div>'+esc(n[0])+'</div><p>'+esc(n[1])+'</p></div>'}).join('');
+  var q=$('q').value.toLowerCase(),so=$('sort').value,O=OWN();
+  var L=O.filter(function(g){return(!q||g.t.toLowerCase().indexOf(q)>-1)&&(catSel=='All'||(catSel=='Favorites'?S.fav.indexOf(g.k)>-1:g.cat==catSel))});
+  L.sort(function(a,b){return so=='za'?b.t.localeCompare(a.t):so=='rec'?(S.last[b.k]||0)-(S.last[a.k]||0):so=='time'?(S.time[b.k]||0)-(S.time[a.k]||0):a.t.localeCompare(b.t)});
+  fill($('grid'),L);$('cnt').textContent='('+L.length+')';
+  var rc=Object.keys(S.last).sort(function(a,b){return S.last[b]-S.last[a]}).concat(S.fav).map(byKey).filter(function(g,i,a){return g&&owned(g)&&a.indexOf(g)==i}).slice(0,4);
+  if(rc.length)fill($('next'),rc,1);else $('next').innerHTML='<span class="mut">Add games from the Store and they will show up here.</span>';
+  collTiles($('colls'));
+  $('chips').innerHTML='';['All','Favorites'].concat(cats()).forEach(function(c){var e=document.createElement('span');e.className='chip'+(c==catSel?' on':'');e.textContent=c;e.onclick=function(){catSel=c;renderLib()};$('chips').appendChild(e)});
+  sideLists()}
+$('q').oninput=function(){sideLists();if(view=='lib')renderLib()};
+
+// ----- navigation -----
+function urlFor(v){var b='https://';
+  return v=='store'?b+'store.library.criza/':v=='sgame'&&sg?b+'store.library.criza/app/'+(ALL.indexOf(sg)+3000)+'/'+slug(sg.t)+'/':v=='prof'?b+'community.library.criza/profiles/'+slug(U.name)+'/':b+'community.library.criza/'+({lead:'leaderboards/',friends:'friends/'}[v]||'')}
+function go(v,noh){
+  if(!$('run').hidden)stopGame(1);
+  if(!noh&&view!=v)H.push(view);view=v;
+  document.querySelectorAll('.view').forEach(function(e){e.hidden=e.id!='v-'+v});
+  var lib=!!{lib:1,game:1,colls:1,dl:1}[v];document.body.classList.toggle('nolib',!lib);$('ub').hidden=lib;$('sbar').hidden=!(v=='store'||v=='sgame');
+  var nv={game:'lib',colls:'lib',dl:'lib',sgame:'store',lead:'comm',friends:'prof'}[v]||v;
+  document.querySelectorAll('.ni').forEach(function(a){a.classList.toggle('on',a.dataset.v==nv)});
+  $('url').textContent=urlFor(v);
+  var R={lib:renderLib,store:store,lead:lead,comm:comm,friends:members,prof:prof,colls:colls,dl:renderDlPage};if(R[v])R[v]();
+  if(v!='lib')sideLists();
+  $('md').hidden=true;$('main').scrollTop=0}
+function refresh(){var b=$('rf');b.classList.add('sp');setTimeout(function(){b.classList.remove('sp')},650);go(view,1);if(view=='sgame'&&sg)storeGame()}
+function rnd1(){openStore(ALL[rnd(ALL.length)])}
+function playNow(g){openGame(g);run()}
+function playIdx(i){playNow(ALL[i])}
+
+// ----- library game page -----
+function openGame(g){go('game');cur=g;$('pre').hidden=false;$('run').hidden=true;
+  $('gt').textContent=g.t;$('hero').style.background=thumb(g);gbar();gact();sideLists()}
+function favLabel(){gbar()}
+function gbar(){
+  var g=cur;if(!g)return;var fv=S.fav.indexOf(g.k)>-1,dn=DL.cur&&DL.cur.k==g.k,qd=DL.q.indexOf(g)>-1,act;
+  if(installed(g))act='<button class="play" onclick="run()">&#9654; PLAY</button>';
+  else if(dn)act='<button class="bt blue" onclick="dlPause()">'+(DL.paused?'&#9654; RESUME':'&#10074;&#10074; PAUSE')+'</button><div class="dls"><b>'+(DL.paused?'PAUSED':DL.phase.toUpperCase())+'</b><small>'+Math.floor(DL.prog)+'% Complete</small><i style="width:'+DL.prog+'%"></i></div>';
+  else if(qd)act='<button class="bt" disabled>QUEUED</button>';
+  else act='<button class="play" onclick="install(cur)">&#11015; INSTALL</button><div class="dls"><small>'+(g.size||120)+' MB required</small></div>';
+  $('gbar').innerHTML=act+'<div class="st">LAST PLAYED<b>'+ago(S.last[g.k])+'</b></div><div class="st">PLAY TIME<b>'+fmt(S.time[g.k])+'</b></div><div class="st">CATEGORY<b>'+esc(g.cat)+'</b></div><div class="st">CREDIT<b>'+esc(g.by||'-')+'</b></div>'+
+   '<span class="gi"><button class="ib2" onclick="fav(cur)" title="Favorite">'+(fv?'\u2605':'\u2606')+'</button>'+(installed(g)&&!g.built?'<button class="ib2" onclick="uninstall(cur)" title="Uninstall">&#128465;</button>':'')+(!g.built?'<button class="ib2" onclick="removeLib(cur)" title="Remove from library">&#10005;</button>':'')+'</span>'}
+function gact(){
+  var g=cur;$('gact').innerHTML='<div class="act1">'+av(U.av,36)+'<div><b>'+esc(U.name)+'</b> '+(S.last[g.k]?'played this '+ago(S.last[g.k]).toLowerCase():'has not played this yet')+'<br><small>'+fmt(S.time[g.k])+' on record</small></div></div>'+
+   '<div class="act1"><div><small>ABOUT</small><br>'+esc(g.d)+'</div></div>'+(g.by?'<div class="act1"><div><small>CREDIT</small><br>Made by <b>'+esc(g.by)+'</b></div></div>':'');
+  var sb=g.built=='snake'||g.built=='breakout';$('gh2').textContent=sb?'TOP SCORES':'DETAILS';
+  if(sb)board(g.built).then(function(R){$('gl').innerHTML='<table>'+rowsHTML(R,g.built)+'</table>'}).catch(function(){$('gl').innerHTML=''});
+  else $('gl').innerHTML='<p class="mut">Category: '+esc(g.cat)+'<br>Size: '+(g.built?'built in':(g.size||120)+' MB')+'</p>'}
+function fav(g){var i=S.fav.indexOf(g.k);if(i>-1)S.fav.splice(i,1);else S.fav.push(g.k);sv();gbar();sideLists()}
+function removeLib(g){if(!confirm('Remove '+g.t+' from your library? You can add it again from the Store.'))return;S.owned=S.owned.filter(function(k){return k!=g.k});delete S.inst[g.k];sv();go('lib')}
+function uninstall(g){if(!confirm('Uninstall '+g.t+'? You can install it again any time.'))return;delete S.inst[g.k];sv();refreshDL();sideLists()}
+
+// ----- store -----
+function feat(i){if(!FT.length)return;fi=(i+FT.length)%FT.length;var g=FT[fi];$('feat').style.background=thumb(g);$('ft').textContent=g.t;$('fd').textContent=g.d}
+function store(){
+  $('wl').textContent=S.wish.length;
+  FT=ALL.slice().sort(function(a,b){return(b.built?0:1)-(a.built?0:1)});feat(0);
+  $('ph').textContent='RECOMMENDED';fill($('picks'),ALL.slice().sort(az),0,1);
+  $('cats').innerHTML=cats(1).map(function(c){return'<span class="chip" onclick="storeCat(\''+c+'\')">'+esc(c)+'</span>'}).join('')}
+function storeCat(c){$('ph').textContent=c.toUpperCase()+' GAMES';fill($('picks'),ALL.filter(function(g){return g.cat==c}).sort(az),0,1)}
+function storeSearch(){var q=$('sq').value.toLowerCase();go('store');$('ph').textContent='SEARCH RESULTS';fill($('picks'),ALL.filter(function(g){return g.t.toLowerCase().indexOf(q)>-1}).sort(az),0,1)}
+function showWish(){go('store');$('ph').textContent='YOUR WISHLIST';fill($('picks'),ALL.filter(function(g){return S.wish.indexOf(g.k)>-1}),0,1);if(!S.wish.length)$('picks').innerHTML='<span class="mut">Your wishlist is empty.</span>'}
+$('sq').onkeydown=function(e){if(e.key=='Enter')storeSearch()};
+function openStore(g){sg=g;go('sgame');storeGame()}
+function storeGame(){
+  var g=sg;$('sg-cr').textContent='All Games > '+g.cat+' Games > '+g.t;$('sg-t').textContent=g.t;
+  $('sg-m').style.background=thumb(g);$('sg-cap').style.background=thumb(g);$('sg-d').textContent=g.d;
+  $('sg-meta').innerHTML='<div><span>CATEGORY:</span> '+esc(g.cat)+'</div><div><span>CREDIT:</span> '+esc(g.by||'criza')+'</div><div><span>SIZE:</span> '+(g.built?'built in':(g.size||120)+' MB')+'</div>';
+  $('sg-tags').innerHTML=[g.cat,'Free','Browser'].map(function(t){return'<span class="tg">'+esc(t)+'</span>'}).join('');
+  $('sg-w').textContent=S.wish.indexOf(g.k)>-1?'\u2713 On your wishlist':'Add to your wishlist';$('wl').textContent=S.wish.length;sgBuy()}
+function wish(g){var i=S.wish.indexOf(g.k);if(i>-1)S.wish.splice(i,1);else S.wish.push(g.k);sv();storeGame()}
+function sgBuy(){
+  var g=sg,o=owned(g),i=installed(g),dn=DL.cur&&DL.cur.k==g.k,b;
+  if(!o)b='<button class="play" onclick="addLib(sg)">Add to Library</button>';
+  else if(i)b='<button class="play" onclick="playIdx(ALL.indexOf(sg))">Play</button><button class="bt" onclick="openGame(sg)">View in Library</button>';
+  else if(dn)b='<button class="bt blue" onclick="go(\'dl\')">Downloading '+Math.floor(DL.prog)+'%</button>';
+  else b='<button class="play" onclick="install(sg)">Install</button><button class="bt" onclick="openGame(sg)">View in Library</button>';
+  $('sg-buy').innerHTML='<h3>'+(o?'In your library':'Play '+esc(g.t))+'</h3><div class="price"><span class="free">Free</span>'+b+'</div>'}
+function addLib(g){if(S.owned.indexOf(g.k)<0)S.owned.push(g.k);sv();toast('Added to your library',g.t+' is now in your library.');sgBuy();sideLists()}
+
+// ----- fake downloads (works like Steam's: queue, allocate, download, verify, install) -----
+function install(g){if(!owned(g)||installed(g)||(DL.cur&&DL.cur.k==g.k)||DL.q.indexOf(g)>-1)return;DL.sessTotal++;if(DL.cur)DL.q.push(g);else dlStart(g);refreshDL()}
+function dlStart(g){DL.cur=g;DL.prog=0;DL.fin=0;DL.paused=false;DL.phase='Allocating disk space';clearInterval(DL.t);DL.t=setInterval(dlTick,250)}
+function dlTick(){
+  var g=DL.cur;if(!g)return;
+  if(DL.paused)DL.spd=0;
+  else if(DL.prog<1.5){DL.phase='Allocating disk space';DL.prog+=.3;DL.spd=0}
+  else if(DL.prog<100){DL.phase='Downloading';DL.spd=(g.speed||22)*(.7+Math.random()*.6);DL.prog=Math.min(100,DL.prog+DL.spd*.25/(g.size||120)*100)}
+  else{DL.spd=0;DL.fin++;DL.phase=DL.fin<4?'Verifying':'Installing';if(DL.fin>8)return dlDone()}
+  DL.hist.push(DL.spd);if(DL.hist.length>80)DL.hist.shift();DL.peak=Math.max(DL.peak,DL.spd);refreshDL()}
+function dlDone(){
+  var g=DL.cur;S.inst[g.k]=1;S.done.unshift({k:g.k,t:Date.now(),size:g.size||120});S.done=S.done.slice(0,10);sv();DL.sessDone++;
+  toast('Download Complete',g.t+' - Your game is ready to play');DL.cur=null;clearInterval(DL.t);DL.spd=0;
+  var n=DL.q.shift();if(n)dlStart(n);refreshDL();sideLists()}
+function dlPause(){DL.paused=!DL.paused;refreshDL()}
+function refreshDL(){bottomDl();if(view=='game'&&cur)gbar();if(view=='dl')renderDlPage();if(view=='sgame'&&sg)sgBuy()}
+function bottomDl(){var e=$('dlc'),ic='<svg class="ic" style="margin:0"><use href="#i-dl"/></svg>';
+  if(DL.cur)e.innerHTML='<div class="dlb">'+ic+'<span>'+(DL.paused?'Paused':DL.phase)+' '+(DL.sessDone+1)+' of '+DL.sessTotal+'</span><div class="pb"><i style="width:'+DL.prog+'%"></i></div><b>'+Math.floor(DL.prog)+'%</b></div>';
+  else e.innerHTML=ic+'<span>Downloads'+(DL.sessTotal?' - '+DL.sessDone+' of '+DL.sessTotal+' Items Complete':'')+'</span>'}
+function dlCard(g,now){return'<div class="dc"><div class="th" style="background:'+thumb(g)+'"></div><div class="nfo"><b>'+esc(g.t)+'</b><br><small>'+(now?esc(DL.paused?'Paused':DL.phase):'Queued')+' - '+(g.size||120)+' MB</small>'+(now?'<div class="pb"><i style="width:'+DL.prog+'%"></i></div>':'')+'</div>'+(now?'<button class="bt blue" onclick="dlPause()">'+(DL.paused?'RESUME':'PAUSE')+'</button>':'')+'</div>'}
+function renderDlPage(){
+  $('d-now').innerHTML=DL.cur?dlCard(DL.cur,1):'<p class="mut">There are no downloads in progress.</p>';
+  $('d-up').innerHTML=DL.q.length?DL.q.map(function(g){return dlCard(g,0)}).join(''):'<p class="mut">There are no downloads in the queue</p>';
+  $('d-un').textContent='('+DL.q.length+')';
+  $('d-done').innerHTML=S.done.map(function(d){var g=byKey(d.k);return g?'<div class="dc"><div class="th" style="background:'+thumb(g)+'"></div><div class="nfo"><b>'+esc(g.t)+'</b><br><small>'+d.size+' MB / '+d.size+' MB DOWNLOADED</small></div><small>COMPLETED: '+new Date(d.t).toLocaleString()+'</small><button class="play" onclick="playIdx('+ALL.indexOf(g)+')">PLAY</button></div>':''}).join('')||'<p class="mut">Nothing completed yet.</p>';
+  var c=$('dlg'),x=c.getContext('2d'),w=c.width,h=c.height,n=80,bw=w/n,m=Math.max(DL.peak,1);x.clearRect(0,0,w,h);x.fillStyle='#1a9fff';
+  DL.hist.forEach(function(v,i){var bh=v/m*(h-12);x.fillRect((n-DL.hist.length+i)*bw,h-bh,bw-1,bh)});
+  $('d-net').textContent=(DL.spd*8).toFixed(1)+' Mbps';$('d-pk').textContent=(DL.peak*8).toFixed(1)+' Mbps';$('d-dk').textContent=(DL.spd*7).toFixed(1)+' Mbps'}
+var _run2=run;run=function(p){if(cur&&!installed(cur)){install(cur);return}_run2(p)};
+function saveGame(){var t=$('at').value.trim(),u=$('au').value.trim();if(!t||!u)return;S.custom.push({t:t,url:u,c:'hsl('+rnd(360)+',45%,34%)'});S.owned.push(u);S.inst[u]=1;sv();build();go('lib')}
+bottomDl();
+
 build();syncProf();go('lib',1);
 if(ON)setTimeout(function(){if(AUTH&&AUTH.name)ensure().then(function(){if(AUTH)afterLogin(AUTH.name,1);else authModal()});else authModal()},2300);
 </script>

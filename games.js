@@ -9,7 +9,7 @@ var GAMES = [
   {t:'Memory Match', c:'#8e44ad', built:'memory'},
 
   // ---- Ports you have permission for. Credit shows on each game page. ----
-  {t:'REPO', c:'#7a3b3b', url:STORE+'reo/', by:'Vanta-git'}
+  {t:'REPO', c:'#7a3b3b', url:STORE+'reo/', by:'Vanta-git', size:461, speed:25, d:'Team up to find and haul valuables out of dark, dangerous places without getting caught.'}
 
   // To add the next one: upload its folder to your gamefiles folder (deploy again), then copy a line like this,
   // delete the // at the start, and fix the title and folder name. (The line above it needs a comma.)
