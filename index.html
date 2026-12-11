@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library</title>
-<link rel="icon" href="logo.png">
+<link rel="icon" href="assets/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#1b2838;--bg2:#171d25;--top:#171a21;--tx:#c6d4df;--ac:#66c0f4}
@@ -138,21 +138,21 @@ body.nolib .main{background:radial-gradient(ellipse 80% 340px at 50% 0,#33597f77
 #toast{position:fixed;top:56px;right:14px;z-index:40;background:#2a3a4d;border:1px solid #3d6a8a;border-left:4px solid #1a9fff;padding:12px 16px;box-shadow:0 4px 14px #000a;max-width:320px}
 </style>
 </head>
-<body><svg width="0" height="0" style="position:absolute"><symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-fr" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="17" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.6 5.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4zM17 9c1.5 1 1.5 5 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2v-4a4.5 4.5 0 0 0-9 0v4L6 17zM10 20h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol></svg>
-<div id="splash"><img src="logo.png" width="110" height="110" alt=""><h1>LIBRARY</h1><p>this was made by criza</p><div class="spin"></div></div>
+<body>
+<div id="splash"><img src="assets/images/logo.png" width="110" height="110" alt=""><h1>LIBRARY</h1><p>this was made by criza</p><div class="spin"></div></div>
 <div id="toast" hidden></div>
 <div class="top">
- <img class="lg" src="logo.png" alt=""><button class="nb" onclick="back()">&lsaquo;</button><button class="nb" style="opacity:.3">&rsaquo;</button>
+ <img class="lg" src="assets/images/logo.png" alt=""><button class="nb" onclick="back()">&lsaquo;</button><button class="nb" style="opacity:.3">&rsaquo;</button>
  <div class="nav">
   <div class="ni" data-v="store">STORE<div class="dd"><a data-v="store">Featured</a><a data-v="lead">Charts</a><a onclick="rnd1()">Surprise Me</a></div></div>
   <div class="ni on" data-v="lib">LIBRARY<div class="dd"><a data-v="lib">Home</a><a data-v="colls">Collections</a><a data-v="dl">Downloads</a><a onclick="coll('Favorites')">Favorites</a></div></div>
   <div class="ni" data-v="comm">COMMUNITY<div class="dd"><a data-v="comm">Home</a><a data-v="lead">Leaderboards</a><a data-v="friends">Members</a></div></div>
   <div class="ni" data-v="prof"><span id="pnm"></span><div class="dd"><a data-v="prof">Profile</a><a onclick="editProf()">Edit Profile</a><a data-v="friends">Friends</a><a onclick="acct()">Switch Account</a></div></div>
  </div>
- <div class="me"><button class="ib blue" onclick="modal('<h3>Announcements</h3><p>New: Store, Add to Library and Install.</p>')"><svg class="ic" style="margin:0"><use href="#i-mega"/></svg></button><button class="ib" onclick="modal('<h3>Notifications</h3><p>No new notifications.</p>')"><svg class="ic" style="margin:0"><use href="#i-bell"/></svg></button>
+ <div class="me"><button class="ib blue" onclick="modal('<h3>Announcements</h3><p>New: Store, Add to Library and Install.</p>')"><svg class="ic" style="margin:0"><use href="assets/icons/icons.svg#i-mega"/></svg></button><button class="ib" onclick="modal('<h3>Notifications</h3><p>No new notifications.</p>')"><svg class="ic" style="margin:0"><use href="assets/icons/icons.svg#i-bell"/></svg></button>
   <div class="chipu" onclick="acct()"><span id="uav"></span><span id="un"></span></div><a onclick="panic()" style="cursor:pointer;color:#b8b6b4" title="Exit">&#10005;</a></div>
 </div>
-<div class="ub" id="ub" hidden><button class="rf" id="rf" onclick="refresh()" title="Reload page"><svg class="ic" style="margin:0"><use href="#i-ref"/></svg></button><svg class="ic" style="margin:0"><use href="#i-lock"/></svg><span id="url"></span></div>
+<div class="ub" id="ub" hidden><button class="rf" id="rf" onclick="refresh()" title="Reload page"><svg class="ic" style="margin:0"><use href="assets/icons/icons.svg#i-ref"/></svg></button><svg class="ic" style="margin:0"><use href="assets/icons/icons.svg#i-lock"/></svg><span id="url"></span></div>
 <div class="body">
  <div class="side">
   <div class="hm" onclick="go('lib')">Home &#9662;<div class="dd"><a onclick="event.stopPropagation();go('lib')">Home</a><a onclick="event.stopPropagation();go('colls')">Collections</a><a onclick="event.stopPropagation();go('dl')">Downloads</a></div></div>
@@ -163,7 +163,7 @@ body.nolib .main{background:radial-gradient(ellipse 80% 340px at 50% 0,#33597f77
  </div>
  <div class="main" id="main">
   <div id="sbar" hidden><a onclick="go('store')">Featured</a><a onclick="go('store');$('cats').scrollIntoView()">Categories</a><a onclick="go('lead')">Charts</a><a onclick="rnd1()">Surprise me</a>
-   <span class="ssearch"><input id="sq" placeholder="Search the store" autocomplete="off"><button onclick="storeSearch()"><svg class="ic"><use href="#i-search"/></svg></button></span><span class="wlk" onclick="showWish()">&#9733; Wishlist <b id="wl">0</b></span></div>
+   <span class="ssearch"><input id="sq" placeholder="Search the store" autocomplete="off"><button onclick="storeSearch()"><svg class="ic"><use href="assets/icons/icons.svg#i-search"/></svg></button></span><span class="wlk" onclick="showWish()">&#9733; Wishlist <b id="wl">0</b></span></div>
   <div class="view" id="v-lib">
    <h2>WHAT'S NEW</h2><div class="row" id="news"></div>
    <h2>PLAY NEXT</h2><div class="row" id="next"></div>
@@ -210,10 +210,10 @@ body.nolib .main{background:radial-gradient(ellipse 80% 340px at 50% 0,#33597f77
   <div class="view page" id="v-prof" hidden></div>
  </div>
 </div>
-<div class="bottom"><span onclick="addGame()"><svg class="ic"><use href="#i-plus"/></svg>ADD A GAME</span><div id="dlc" onclick="go('dl')"></div><span onclick="go('friends')" style="margin-left:auto">FRIENDS &amp; CHAT<svg class="ic" style="margin:0 0 0 6px"><use href="#i-fr"/></svg></span></div>
+<div class="bottom"><span onclick="addGame()"><svg class="ic"><use href="assets/icons/icons.svg#i-plus"/></svg>ADD A GAME</span><div id="dlc" onclick="go('dl')"></div><span onclick="go('friends')" style="margin-left:auto">FRIENDS &amp; CHAT<svg class="ic" style="margin:0 0 0 6px"><use href="assets/icons/icons.svg#i-fr"/></svg></span></div>
 <div id="md" hidden onclick="if(event.target==this)this.hidden=true"><div class="mb" id="mb"></div></div>
-<script src="games.js"></script>
-<script src="config.js"></script>
+<script src="data/games.js"></script>
+<script src="data/config.js"></script>
 <script>
 // ---- Settings ----
 var BOOKING_URL='https://japanenterpriseskabinet.github.io/tabinet/';   // Esc or the X sends you here instantly
@@ -619,7 +619,7 @@ function dlDone(){
   var n=DL.q.shift();if(n)dlStart(n);refreshDL();sideLists()}
 function dlPause(){DL.paused=!DL.paused;refreshDL()}
 function refreshDL(){bottomDl();if(view=='game'&&cur)gbar();if(view=='dl')renderDlPage();if(view=='sgame'&&sg)sgBuy()}
-function bottomDl(){var e=$('dlc'),ic='<svg class="ic" style="margin:0"><use href="#i-dl"/></svg>';
+function bottomDl(){var e=$('dlc'),ic='<svg class="ic" style="margin:0"><use href="assets/icons/icons.svg#i-dl"/></svg>';
   if(DL.cur)e.innerHTML='<div class="dlb">'+ic+'<span>'+(DL.paused?'Paused':DL.phase)+' '+(DL.sessDone+1)+' of '+DL.sessTotal+'</span><div class="pb"><i style="width:'+DL.prog+'%"></i></div><b>'+Math.floor(DL.prog)+'%</b></div>';
   else e.innerHTML=ic+'<span>Downloads'+(DL.sessTotal?' - '+DL.sessDone+' of '+DL.sessTotal+' Items Complete':'')+'</span>'}
 function dlCard(g,now){return'<div class="dc"><div class="th" style="background:'+thumb(g)+'"></div><div class="nfo"><b>'+esc(g.t)+'</b><br><small>'+(now?esc(DL.paused?'Paused':DL.phase):'Queued')+' - '+(g.size||120)+' MB</small>'+(now?'<div class="pb"><i style="width:'+DL.prog+'%"></i></div>':'')+'</div>'+(now?'<button class="bt blue" onclick="dlPause()">'+(DL.paused?'RESUME':'PAUSE')+'</button>':'')+'</div>'}
